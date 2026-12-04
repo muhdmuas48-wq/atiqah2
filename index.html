@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kesayangan Saya ❤️</title>
+    <!-- Tailwind CSS untuk penggayaan moden dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Dancing Script (tulisan tangan romantik) & Poppins (moden & kemas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti untuk kesan letupan hati & konfeti bila dia maafkan -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Konfigurasi Fon Utama */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 35%, #fed7aa 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Kesan Glassmorphism pada Kad Utama */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 20px 40px rgba(244, 63, 94, 0.15);
+        }
+
+        /* Animasi Hati Terapung di Latar Belakang */
+        .floating-hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.7;
+            }
+            80% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Animasi Denyutan Lembut pada Bingkai Gambar */
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 12px rgba(244, 63, 94, 0);
+            }
+        }
+
+        .photo-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        /* Transisi lancar untuk butang */
+        #btn-forgive {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+        }
+
+        #btn-sulking {
+            transition: all 0.2s ease-out;
+        }
+
+        /* Animasi Sampul Surat */
+        .envelope-bounce {
+            animation: bounceSlow 2s infinite ease-in-out;
+        }
+
+        @keyframes bounceSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 relative selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Latar Belakang Hati Terapung -->
+    <div id="hearts-bg" class="floating-hearts-container"></div>
+
+    <!-- Bekas Utama (Main Container) -->
+    <main class="relative z-10 w-full max-w-md mx-auto">
+        
+        <!-- PAPARAN 1: HALAMAN MEMUJUK -->
+        <div id="apology-screen" class="glass-card rounded-3xl p-6 sm:p-8 text-center transition-all duration-500">
+            
+            <!-- Lencana Kecil Atas -->
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-100 text-rose-600 text-xs font-semibold mb-4 shadow-sm">
+                <span>💌</span>
+                <span>Misi Khas Pujuk Kesayangan</span>
+            </div>
+
+            <!-- Bahagian Gambar Teman Wanita -->
+            <div class="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto mb-4 group">
+                <!-- Bingkai Bulat Comel -->
+                <div class="w-full h-full rounded-full p-1.5 bg-gradient-to-tr from-rose-400 via-pink-300 to-amber-300 photo-glow shadow-lg">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-rose-50 flex items-center justify-center relative">
+                        <!-- 
+                            NOTA PENTING UNTUK ANDA: 
+                            Gantikan src="" di bawah dengan nama fail gambar atau pautan gambar dia (contoh: src="gambar_dia.jpg").
+                            Selepas anda letakkan link/nama fail pada src, buang class "hidden" pada tag <img> di bawah 
+                            dan tambah class "hidden" pada <div id="default-avatar"> supaya gambar dia terus muncul!
+                        -->
+                        <img id="gf-photo" src="atiqah.jpeg" alt="Gambar Kesayangan" class="w-full h-full object-cover ">
+                        
+                        <!-- Ilustrasi SVG Comel (Dipaparkan selagi anda belum masukkan gambar dalam kod) -->
+                        <div id="default-avatar" class="flex flex-col items-center justify-center text-rose-400 p-3 hidden">
+                            <svg class="w-16 h-16 mb-1 text-rose-400" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="45" fill="#FFE4E6"/>
+                                <!-- Telinga Kucing/Beruang Comel -->
+                                <circle cx="28" cy="30" r="10" fill="#FDA4AF"/>
+                                <circle cx="72" cy="30" r="10" fill="#FDA4AF"/>
+                                <!-- Muka -->
+                                <circle cx="50" cy="54" r="28" fill="#FFF1F2"/>
+                                <!-- Mata Merajuk Comel -->
+                                <path d="M37 50C39 48 42 48 44 50" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M56 50C58 48 61 48 63 50" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Pipi Merah -->
+                                <circle cx="35" cy="57" r="4" fill="#FDA4AF" opacity="0.7"/>
+                                <circle cx="65" cy="57" r="4" fill="#FDA4AF" opacity="0.7"/>
+                                <!-- Mulut Muncung Merajuk -->
+                                <path d="M46 61C48 59 52 59 54 61" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- Hati Kecil -->
+                                <path d="M50 24C50 24 44 18 40 21C36 24 41 30 50 35C59 30 64 24 60 21C56 18 50 24 50 24Z" fill="#F43F5E"/>
+                            </svg>
+                            <span class="text-[11px] font-medium text-rose-500 leading-tight">Kesayangan<br>Saya ❤️</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tajuk Romantik -->
+            <h1 class="font-romantic text-3xl sm:text-4xl font-bold text-rose-600 mt-4 mb-2">
+                Sayang, Janganlah Merajuk... 🥺
+            </h1>
+
+            <!-- Mesej Pujukan (Boleh diedit jika klik ikon pensel) -->
+            <div class="relative bg-white/60 rounded-2xl p-4 mb-5 border border-rose-100 text-gray-700 text-sm sm:text-base leading-relaxed shadow-inner">
+                <p id="apology-text">
+                    Saya minta maaf sangat-sangat kalau ada buat awak terasa hati. Sunyi rasa hari saya bila awak diam & merajuk macam ni. Senyumlah sikit, awak lagi comel bila senyum tau! ❤️
+                </p>
+                <button id="edit-msg-btn" title="Ubah ayat pujukan" class="absolute top-2 right-2 text-rose-400 hover:text-rose-600 p-1 rounded-lg hover:bg-rose-50 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Butang Buka Surat Cinta -->
+            <div class="mb-6">
+                <button id="open-letter-btn" class="envelope-bounce inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-100 to-rose-100 hover:from-amber-200 hover:to-rose-200 text-rose-700 font-medium text-xs sm:text-sm rounded-xl border border-rose-200 shadow-sm transition">
+                    <span class="text-base">✉️</span>
+                    <span>Baca Surat Cinta Khas Untuk Awak</span>
+                </button>
+            </div>
+
+            <!-- Soalan Utama -->
+            <p class="font-semibold text-gray-800 text-base sm:text-lg mb-4">
+                Jadi... sayang maafkan saya tak ni? 👉👈
+            </p>
+
+            <!-- Kawasan Butang Interaktif (Maafkan vs Masih Merajuk) -->
+            <div id="buttons-area" class="relative min-h-[110px] flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                
+                <!-- Butang Maafkan (Akan membesar setiap kali dia cuba tekan Tidak) -->
+                <button id="btn-forgive" class="z-20 px-6 py-3 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold rounded-2xl shadow-lg shadow-rose-300/60 flex items-center gap-2 cursor-pointer">
+                    <span>Maafkan</span>
+                    <span>❤️</span>
+                </button>
+
+                <!-- Butang Masih Merajuk (Akan lari bila disentuh/hover) -->
+                <button id="btn-sulking" class="z-10 px-5 py-3 bg-gray-100 hover:bg-gray-200 text-gray-600 font-medium rounded-2xl border border-gray-300 shadow-sm text-sm cursor-pointer">
+                    Masih Merajuk 😤
+                </button>
+
+            </div>
+
+            <!-- Nota Kaki Comel -->
+            <p id="tease-counter" class="text-xs text-rose-400 mt-3 h-4 font-medium"></p>
+        </div>
+
+        <!-- PAPARAN 2: SKRIN BERJAYA DIPUJUK (CELEBRATION) -->
+        <div id="celebration-screen" class="glass-card rounded-3xl p-6 sm:p-8 text-center hidden transform transition-all duration-500 scale-95 opacity-0">
+            
+            <div class="inline-block px-4 py-1 rounded-full bg-green-100 text-green-700 text-xs font-bold mb-4">
+                🎉 YEAY! MISI BERJAYA! 🎉
+            </div>
+
+            <h1 class="font-romantic text-4xl sm:text-5xl font-bold text-rose-600 mb-3">
+                Terima Kasih Sayang! ❤️
+            </h1>
+
+            <p class="text-gray-600 text-sm sm:text-base mb-5">
+                Yeay, sayang dah tak merajuk! Janji lepas ni saya akan jaga hati awak baik-baik. Sayang awak ketat-ketat! 🥰
+            </p>
+
+            <!-- Gambar Dia Dipaparkan Semula Dengan Bingkai Istimewa -->
+            <div class="relative w-40 h-40 sm:w-48 sm:h-48 mx-auto mb-5">
+                <div class="w-full h-full rounded-2xl rotate-2 p-2 bg-white shadow-xl border-2 border-rose-200">
+                    <!-- Gambar ini akan diselaraskan secara automatik dengan <img id="gf-photo"> -->
+                    <img id="celebration-photo" src="" alt="Kesayangan Saya" class="w-full h-full object-cover rounded-xl hidden">
+                    <div id="celebration-placeholder" class="w-full h-full rounded-xl bg-rose-50 flex flex-col items-center justify-center text-rose-500">
+                        <span class="text-4xl mb-1">👸❤️</span>
+                        <span class="text-xs font-semibold">Kesayangan Saya</span>
+                    </div>
+                </div>
+                <span class="absolute -top-3 -right-3 text-3xl animate-bounce">💖</span>
+                <span class="absolute -bottom-3 -left-3 text-3xl animate-bounce" style="animation-delay: 0.3s;">🥰</span>
+            </div>
+
+            <!-- Baucar Pujuk / Ganjaran -->
+            <div class="bg-gradient-to-r from-rose-50 via-pink-50 to-amber-50 border-2 border-dashed border-rose-300 rounded-2xl p-4 mb-6 relative overflow-hidden">
+                <div class="text-xs uppercase tracking-wider text-rose-400 font-bold mb-1">🎟️ Baucar Tebus Merajuk</div>
+                <h3 class="font-bold text-gray-800 text-base sm:text-lg mb-1">1x Belanja Makan & Boba / Kopi Kegemaran!</h3>
+                <p class="text-xs text-gray-500">Tunjukkan skrin ini untuk tuntut hadiah pujukan anda bila-bila masa.</p>
+            </div>
+
+            <!-- Butang Ulang / Hantar WhatsApp -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button id="btn-more-confetti" class="px-5 py-2.5 bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold rounded-xl shadow-md transition active:scale-95">
+                    Tabur Hati Lagi 💕
+                </button>
+                <button id="btn-reset" class="px-5 py-2.5 bg-white hover:bg-gray-50 text-gray-600 text-sm font-medium rounded-xl border border-gray-200 transition">
+                    Main Semula
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL SURAT CINTA (LOVE LETTER) -->
+    <div id="letter-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-[#fffdf9] border-2 border-rose-200 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative transform transition-all">
+            <button id="close-letter-btn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center hover:bg-rose-200 transition font-bold">
+                ✕
+            </button>
+            
+            <div class="text-center mb-4">
+                <span class="text-3xl">💌</span>
+                <h2 class="font-romantic text-3xl font-bold text-rose-600 mt-1">Untuk Awak Yang Tersayang</h2>
+            </div>
+
+            <div class="space-y-3 text-gray-700 text-sm sm:text-base leading-relaxed font-normal border-t border-b border-rose-100 py-4 my-2">
+                <p>Hai sayang,</p>
+                <p>
+                    Saya tahu kadang-kadang saya ada buat silap dan buat awak terasa. Tapi percayalah, tak pernah sikit pun saya berniat nak lukakan hati awak.
+                </p>
+                <p>
+                    Awaklah orang yang paling saya sayang dan paling saya takut nak kehilangan. Jangan merajuk lama-lama ya? Saya rindu nak dengar suara & tengok senyuman manis awak.
+                </p>
+                <p class="font-romantic text-2xl text-rose-600 pt-2 text-right">
+                    - Yang sentiasa sayangkan awak ❤️
+                </p>
+            </div>
+
+            <div class="mt-5 text-center">
+                <button id="letter-forgive-btn" class="w-full py-3 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold rounded-xl shadow-md hover:opacity-95 transition">
+                    Okaylah, Saya Maafkan Awak ❤️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL EDIT MESEJ (Tanpa guna prompt() supaya kemas & moden) -->
+    <div id="edit-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
+            <h3 class="font-bold text-gray-800 text-lg mb-2">Ubah Ayat Pujukan ✍️</h3>
+            <p class="text-xs text-gray-500 mb-3">Tulis ayat manis anda sendiri untuk pujuk dia:</p>
+            <textarea id="custom-msg-input" rows="4" class="w-full p-3 border border-rose-200 rounded-xl text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-rose-400"></textarea>
+            <div class="flex justify-end gap-2 mt-4">
+                <button id="cancel-edit-btn" class="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-xl">Batal</button>
+                <button id="save-edit-btn" class="px-4 py-2 text-sm bg-rose-500 text-white font-semibold rounded-xl hover:bg-rose-600">Simpan Ayat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SKRIP INTERAKTIF -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. JANA HATI TERAPUNG DI LATAR BELAKANG
+            const heartsBg = document.getElementById('hearts-bg');
+            const heartEmojis = ['❤️', '💖', '💕', '💗', '🌸', '✨'];
+            
+            function createFloatingHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 18 + 14) + 'px';
+                const duration = Math.random() * 6 + 6; // 6s hingga 12s
+                heart.style.animationDuration = duration + 's';
+                
+                heartsBg.appendChild(heart);
+                
+                // Buang elemen selepas selesai animasi supaya memori ringan
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+            }
+
+            // Cipta hati baru setiap 600ms
+            setInterval(createFloatingHeart, 600);
+            for(let i = 0; i < 8; i++) createFloatingHeart();
+
+            // 2. SELARASKAN GAMBAR JIKA ANDA SUDAH LETAK URL/FAIL PADA <img id="gf-photo">
+            const gfPhoto = document.getElementById('gf-photo');
+            const defaultAvatar = document.getElementById('default-avatar');
+            const celebrationPhoto = document.getElementById('celebration-photo');
+            const celebrationPlaceholder = document.getElementById('celebration-placeholder');
+
+            // Jika anda mengisi atribut src pada #gf-photo dalam kod HTML, paparkan secara automatik di kedua-dua skrin
+            const photoSrc = gfPhoto.getAttribute('src');
+            if (photoSrc && photoSrc.trim() !== "") {
+                gfPhoto.classList.remove('hidden');
+                defaultAvatar.classList.add('hidden');
+
+                celebrationPhoto.src = photoSrc;
+                celebrationPhoto.classList.remove('hidden');
+                celebrationPlaceholder.classList.add('hidden');
+            }
+
+            // 3. MEKANIK BUTANG "MASIH MERAJUK" LARI & BUTANG "MAAFKAN" MEMBESAR
+            const btnSulking = document.getElementById('btn-sulking');
+            const btnForgive = document.getElementById('btn-forgive');
+            const teaseCounter = document.getElementById('tease-counter');
+            
+            const sulkingTexts = [
+                "Alaa jangan tekan ni 🥺",
+                "Tak aci lah! 😜",
+                "Sini salah button!",
+                "Maafkanlah plez 🙏",
+                "Button ni rosak hehe",
+                "Tekan yang pink tu ❤️",
+                "Janganlah merajuk lagi 😢",
+                "Tak boleh tangkap! 🏃‍♂️💨"
+            ];
+
+            let dodgeCount = 0;
+            let forgiveScale = 1;
+
+            function moveSulkingButton(e) {
+                if (e) e.preventDefault();
+                dodgeCount++;
+
+                // Tukar teks butang merajuk kepada ayat comel
+                const randomText = sulkingTexts[dodgeCount % sulkingTexts.length];
+                btnSulking.innerText = randomText;
+
+                // Besarkan butang "Maafkan" sedikit demi sedikit
+                forgiveScale = Math.min(forgiveScale + 0.14, 2.1);
+                btnForgive.style.transform = `scale(${forgiveScale})`;
+
+                // Gerakkan butang "Masih Merajuk" ke posisi rawak dalam kad
+                const card = document.getElementById('apology-screen');
+                const cardRect = card.getBoundingClientRect();
+                const btnRect = btnSulking.getBoundingClientRect();
+
+                // Pastikan butang kekal dalam kawasan kad
+                const maxX = (cardRect.width / 2) - (btnRect.width / 2) - 10;
+                const maxY = 75;
+
+                const randomX = (Math.random() * 2 - 1) * maxX;
+                const randomY = (Math.random() * 2 - 1) * maxY;
+
+                btnSulking.style.position = 'relative';
+                btnSulking.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+                // Papar mesej usikan kecil
+                if (dodgeCount === 1) {
+                    teaseCounter.innerText = "Eh, terlepas! Cuba tekan butang merah jambu tu 😉";
+                } else if (dodgeCount >= 3) {
+                    teaseCounter.innerText = `Dah ${dodgeCount} kali cuba merajuk, tekan jelah Maafkan ❤️`;
+                }
+            }
+
+            // Aktifkan larian apabila tetikus mendekati (desktop) atau disentuh (telefon)
+            btnSulking.addEventListener('mouseover', moveSulkingButton);
+            btnSulking.addEventListener('touchstart', moveSulkingButton, { passive: false });
+            btnSulking.addEventListener('click', moveSulkingButton);
+
+            // 4. AKSI APABILA DIA TEKAN "MAAFKAN ❤️"
+            const apologyScreen = document.getElementById('apology-screen');
+            const celebrationScreen = document.getElementById('celebration-screen');
+            const letterModal = document.getElementById('letter-modal');
+
+            function triggerConfetti() {
+                confetti({
+                    particleCount: 90,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#f43f5e', '#fb7185', '#fda4af', '#fbbf24', '#ffffff']
+                });
+            }
+
+            function acceptApology() {
+                letterModal.classList.add('hidden');
+                letterModal.classList.remove('flex');
+
+                // Sembunyikan skrin pujuk, tunjukkan skrin gembira
+                apologyScreen.classList.add('hidden');
+                celebrationScreen.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    celebrationScreen.classList.remove('scale-95', 'opacity-0');
+                    celebrationScreen.classList.add('scale-100', 'opacity-100');
+                }, 50);
+
+                // Letupan konfeti berturut-turut
+                triggerConfetti();
+                setTimeout(triggerConfetti, 450);
+            }
+
+            btnForgive.addEventListener('click', acceptApology);
+            document.getElementById('letter-forgive-btn').addEventListener('click', acceptApology);
+            document.getElementById('btn-more-confetti').addEventListener('click', triggerConfetti);
+
+            // Butang Main Semula
+            document.getElementById('btn-reset').addEventListener('click', () => {
+                dodgeCount = 0;
+                forgiveScale = 1;
+                btnForgive.style.transform = 'scale(1)';
+                btnSulking.style.transform = 'translate(0, 0)';
+                btnSulking.innerText = 'Masih Merajuk 😤';
+                teaseCounter.innerText = '';
+
+                celebrationScreen.classList.add('hidden', 'scale-95', 'opacity-0');
+                apologyScreen.classList.remove('hidden');
+            });
+
+            // 5. MODAL SURAT CINTA
+            const openLetterBtn = document.getElementById('open-letter-btn');
+            const closeLetterBtn = document.getElementById('close-letter-btn');
+
+            openLetterBtn.addEventListener('click', () => {
+                letterModal.classList.remove('hidden');
+                letterModal.classList.add('flex');
+            });
+
+            closeLetterBtn.addEventListener('click', () => {
+                letterModal.classList.add('hidden');
+                letterModal.classList.remove('flex');
+            });
+
+            // 6. MODAL EDIT AYAT PUJUKAN
+            const editMsgBtn = document.getElementById('edit-msg-btn');
+            const editModal = document.getElementById('edit-modal');
+            const customMsgInput = document.getElementById('custom-msg-input');
+            const apologyText = document.getElementById('apology-text');
+            const cancelEditBtn = document.getElementById('cancel-edit-btn');
+            const saveEditBtn = document.getElementById('save-edit-btn');
+
+            editMsgBtn.addEventListener('click', () => {
+                customMsgInput.value = apologyText.innerText.trim();
+                editModal.classList.remove('hidden');
+                editModal.classList.add('flex');
+            });
+
+            cancelEditBtn.addEventListener('click', () => {
+                editModal.classList.add('hidden');
+                editModal.classList.remove('flex');
+            });
+
+            saveEditBtn.addEventListener('click', () => {
+                if (customMsgInput.value.trim() !== "") {
+                    apologyText.innerText = customMsgInput.value.trim();
+                }
+                editModal.classList.add('hidden');
+                editModal.classList.remove('flex');
+            });
+        });
+    </script>
+</body>
+</html>
